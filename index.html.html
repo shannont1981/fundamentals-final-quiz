@@ -1,0 +1,1972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fundamentals Final 100-Question NCLEX Style Exam</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f6fb;
+      color: #222;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      margin-top: 16px;
+    }
+    h1, h2, h3 {
+      margin-top: 0;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      font-size: 12px;
+      border-radius: 999px;
+      background: #e5e7ff;
+      color: #1f2a7b;
+      margin-right: 6px;
+    }
+    .question-meta {
+      font-size: 13px;
+      margin-bottom: 8px;
+      color: #555;
+    }
+    .question-text {
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .chart-block {
+      background: #f8fafc;
+      border-left: 3px solid #cbd5f5;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+    .options-group {
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+    .option-item {
+      margin-bottom: 6px;
+    }
+    .option-item label {
+      cursor: pointer;
+    }
+    button {
+      border-radius: 999px;
+      border: none;
+      padding: 8px 16px;
+      font-size: 14px;
+      cursor: pointer;
+      margin-right: 8px;
+    }
+    #submit-btn {
+      background: #1f2a7b;
+      color: #fff;
+    }
+    #next-btn {
+      background: #e5e7ff;
+      color: #1f2a7b;
+    }
+    #submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    #next-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    #feedback {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid #e5e7eb;
+      font-size: 14px;
+    }
+    .feedback-correct {
+      color: #15803d;
+      font-weight: 600;
+    }
+    .feedback-partial {
+      color: #b45309;
+      font-weight: 600;
+    }
+    .feedback-incorrect {
+      color: #b91c1c;
+      font-weight: 600;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #f4f4f5;
+      margin-right: 4px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+    th, td {
+      padding: 6px 8px;
+      border: 1px solid #e5e7eb;
+      text-align: left;
+    }
+    th {
+      background: #f3f4ff;
+    }
+    .tag-weak {
+      color: #b91c1c;
+      font-weight: 600;
+    }
+    .tag-strong {
+      color: #15803d;
+      font-weight: 600;
+    }
+    .top-note {
+      font-size: 13px;
+      color: #4b5563;
+      margin-top: 4px;
+    }
+    .small {
+      font-size: 12px;
+      color: #6b7280;
+    }
+    @media (max-width: 600px) {
+      .card {
+        padding: 12px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card" id="intro-card">
+      <h1>Fundamentals of Nursing – 100-Question NCLEX-Style Final</h1>
+      <p>
+        One question at a time. Includes multiple choice, select-all-that-apply,
+        clinical scenarios with vitals and labs, pharmacology, and math
+        (open numeric answers).
+      </p>
+      <p class="top-note">
+        Content is built to align with
+        <strong>Davis Advantage for Wilkinson’s Fundamentals of Nursing, 5th Ed., Vol. 1 &amp; 2</strong>
+        concepts (theory, concepts, and applications).
+      </p>
+      <button id="start-btn">Start Exam</button>
+      <p class="small">
+        Tip: You can retake a “Mini Exam” based on your weaker chapters at the end.
+      </p>
+    </div>
+
+    <div class="card" id="quiz-card" style="display:none;">
+      <div class="question-meta">
+        <span class="badge" id="question-number-badge"></span>
+        <span class="badge" id="chapter-badge"></span>
+        <span class="badge" id="type-badge"></span>
+      </div>
+      <div id="chart-block" class="chart-block" style="display:none;"></div>
+      <div class="question-text" id="question-text"></div>
+      <form id="options-form" class="options-group"></form>
+      <div>
+        <button id="submit-btn">Submit</button>
+        <button id="next-btn" disabled>Next Question</button>
+      </div>
+      <div id="feedback"></div>
+    </div>
+
+    <div class="card" id="results-card" style="display:none;">
+      <h2>Exam Results</h2>
+      <p id="overall-score"></p>
+      <h3>Score by Chapter</h3>
+      <div id="chapter-breakdown"></div>
+      <h3>Recommended Focus Areas</h3>
+      <p id="weak-areas-text"></p>
+      <button id="mini-exam-btn">Start Mini Exam from Weak Chapters</button>
+      <p class="small">
+        Mini Exam will reuse questions only from chapters where your score is below 75%.
+      </p>
+      <button id="restart-full-btn" style="margin-top:8px;">Retake Full Exam</button>
+    </div>
+  </div>
+
+  <script>
+    // ---- Chapter metadata for reporting ----
+    const chapterMeta = {
+      "1": "Ch 1 – Evolution of Nursing Thought & Action",
+      "2": "Ch 2 – Clinical Judgment",
+      "3": "Ch 3 – Nursing Process",
+      "4": "Ch 4 – Evidence-Based Practice",
+      "5": "Ch 5 – Ethics & Values",
+      "6": "Ch 6 – Life Span: Infancy–Middle Adulthood",
+      "7": "Ch 7 – Life Span: Older Adults",
+      "8": "Ch 8 – Promoting Wellness: Health & Illness",
+      "9": "Ch 9 – Stress & Adaptation",
+      "10": "Ch 10 – Psychosocial Health & Illness",
+      "11": "Ch 11 – Promoting Family Health",
+      "13": "Ch 13 – Spirituality",
+      "14": "Ch 14 – Experiencing Loss",
+      "15": "Ch 15 – Communication & Therapeutic Relationships",
+      "16": "Ch 16 – Patient Education",
+      "17": "Ch 17 – Interprofessional Partnerships: Documentation & Reporting",
+      "18": "Ch 18 – Measuring Vital Signs",
+      "19": "Ch 19 – Health Assessment",
+      "20": "Ch 20 – Asepsis & Infection Prevention",
+      "21": "Ch 21 – Safety",
+      "22": "Ch 22 – Hygiene",
+      "23": "Ch 23 – Administering Medications",
+      "24": "Ch 24 – Nutrition",
+      "25": "Ch 25 – Urinary Elimination",
+      "26": "Ch 26 – Bowel Elimination",
+      "27": "Ch 27 – Sensation, Perception & Response",
+      "28": "Ch 28 – Pain",
+      "29": "Ch 29 – Physical Activity & Immobility",
+      "30": "Ch 30 – Sexual Health",
+      "31": "Ch 31 – Sleep & Rest",
+      "32": "Ch 32 – Skin Integrity & Wound Healing",
+      "33": "Ch 33 – Oxygenation",
+      "34": "Ch 34 – Circulation & Perfusion",
+      "35": "Ch 35 – Hydration & Homeostasis",
+      "36": "Ch 36 – Care of the Surgical Patient",
+      "37": "Ch 37 – Community & Home Health Nursing",
+      "38": "Ch 38 – Nursing Informatics",
+      "39": "Ch 39 – Legal Accountability",
+      "40": "Ch 40 – Leading & Managing",
+      "PHARM": "Pharmacology",
+      "MATH": "Math – Dosage Calculations"
+    };
+
+    // ---- 100 Questions ----
+    // type: "mcq" = single correct; "sata" = select all that apply; "math" = numeric entry
+    const allQuestions = [
+      // 1 - Ch 1
+      {
+        chapterCode: "1",
+        type: "mcq",
+        stem: "Which action best reflects Florence Nightingale's contribution to the evolution of modern nursing?",
+        options: [
+          "Creating the first nurse midwifery program in the United States",
+          "Using statistics to link sanitation to patient outcomes",
+          "Establishing community health clinics in rural areas",
+          "Writing the first U.S. nursing licensure examination"
+        ],
+        correct: [1],
+        rationale:
+          "Nightingale systematically collected and analyzed data to show the impact of sanitation on mortality, laying the foundation for evidence-based nursing practice."
+      },
+      // 2 - Ch 2 Clinical judgment
+      {
+        chapterCode: "2",
+        type: "mcq",
+        stem: "A nurse notices an older adult client becoming increasingly confused and unsteady over the last 2 hours. Using clinical judgment, what is the nurse's priority first action?",
+        options: [
+          "Document the findings and recheck in 4 hours",
+          "Activate a rapid response team immediately",
+          "Perform a focused assessment and obtain vital signs",
+          "Ask the UAP to keep a closer eye on the client"
+        ],
+        correct: [2],
+        rationale:
+          "Clinical judgment begins with recognizing and analyzing cues. A focused assessment and vital signs help identify potential causes (e.g., hypoxia, hypotension, hypoglycemia)."
+      },
+      // 3 - Ch 3 Nursing Process
+      {
+        chapterCode: "3",
+        type: "mcq",
+        stem: "During which step of the nursing process does the nurse compare the client's current status with the desired outcomes to determine if the plan was effective?",
+        options: [
+          "Assessment",
+          "Diagnosis",
+          "Planning",
+          "Evaluation"
+        ],
+        correct: [3],
+        rationale:
+          "Evaluation is the step where the nurse determines whether client outcomes were met and if the care plan needs to be continued, modified, or terminated."
+      },
+      // 4 - Ch 4 EBP
+      {
+        chapterCode: "4",
+        type: "mcq",
+        stem: "A nurse wants to know whether turning immobile clients every 2 hours versus every 4 hours reduces pressure injury incidence. Which is the best first step in the evidence-based practice process?",
+        options: [
+          "Implement the change immediately on the unit",
+          "Develop a clearly focused clinical question using a framework such as PICO",
+          "Search social media for nursing opinions on turning frequency",
+          "Ask each nurse what they currently do and average the responses"
+        ],
+        correct: [1],
+        rationale:
+          "EBP begins with forming a focused clinical question (e.g., PICO) before searching for and appraising evidence."
+      },
+      // 5–8 Ch 5 Ethics & Values (include SATA)
+      {
+        chapterCode: "5",
+        type: "sata",
+        stem: "Which nursing actions demonstrate the ethical principle of autonomy? Select all that apply.",
+        options: [
+          "Respecting a competent client's decision to refuse a blood transfusion",
+          "Choosing the best treatment for the client without discussing options",
+          "Providing information about risks and benefits in understandable language",
+          "Asking the client to sign a consent form that has already been filled out by the provider without explanation",
+          "Supporting the client's decision to seek a second opinion"
+        ],
+        correct: [0, 2, 4],
+        rationale:
+          "Autonomy involves respecting the client's right to make informed decisions. Providing understandable information, respecting refusal, and supporting a second opinion all support autonomy."
+      },
+      {
+        chapterCode: "5",
+        type: "mcq",
+        stem: "A nurse accidentally administers the wrong dose of medication but the client is not harmed. What is the most ethical action?",
+        options: [
+          "Monitor the client and say nothing since no harm occurred",
+          "Document the correct dose and avoid mentioning the error",
+          "Report the error according to policy and inform the client",
+          "Only tell the provider and ask them not to document it"
+        ],
+        correct: [2],
+        rationale:
+          "Fidelity, veracity, and accountability require the nurse to be honest, report errors, and follow policy to protect the client and improve systems."
+      },
+      {
+        chapterCode: "5",
+        type: "mcq",
+        stem: "The ethical principle of beneficence is best described as the duty to:",
+        options: [
+          "Treat all clients fairly and equally",
+          "Tell the truth in all situations",
+          "Do good and promote the client's well-being",
+          "Respect the client's right to make decisions"
+        ],
+        correct: [2],
+        rationale:
+          "Beneficence focuses on doing good and actively promoting the well-being and best interests of the client."
+      },
+      {
+        chapterCode: "5",
+        type: "mcq",
+        stem: "Which situation presents an ethical dilemma for the nurse?",
+        options: [
+          "A client with decision-making capacity refuses chemotherapy",
+          "A client asks to see their own medical record",
+          "The family insists on continuing life support, but the client’s advance directive states Do Not Resuscitate",
+          "The nurse is floated to another unit for the shift"
+        ],
+        correct: [2],
+        rationale:
+          "A conflict between the client's advance directive and family wishes creates an ethical dilemma regarding autonomy and substituted judgment."
+      },
+      // 9 - Ch 6
+      {
+        chapterCode: "6",
+        type: "mcq",
+        stem: "Which statement by a parent of a preschooler indicates understanding of developmental needs?",
+        options: [
+          "\"I let my child help choose clothes to wear each morning.\"",
+          "\"I don’t allow my child to try new tasks alone to prevent frustration.\"",
+          "\"I expect my child to think logically about rules like an adult.\"",
+          "\"I discourage questions about the body or differences between boys and girls.\""
+        ],
+        correct: [0],
+        rationale:
+          "Preschoolers develop initiative and autonomy by being allowed to make simple choices appropriate for their developmental level."
+      },
+      // 10 - Ch 7
+      {
+        chapterCode: "7",
+        type: "mcq",
+        stem: "An older adult client states, \"Most of my friends have died, and I feel like I haven’t accomplished much.\" Which Eriksonian task is the client struggling with?",
+        options: [
+          "Integrity vs. despair",
+          "Generativity vs. stagnation",
+          "Intimacy vs. isolation",
+          "Identity vs. role confusion"
+        ],
+        correct: [0],
+        rationale:
+          "In older adulthood, the main psychosocial task is integrity vs. despair. Feelings of regret and lack of accomplishment suggest despair."
+      },
+      // 11 - Ch 8
+      {
+        chapterCode: "8",
+        type: "mcq",
+        stem: "Which nursing action best promotes health and wellness for a client who smokes one pack of cigarettes per day?",
+        options: [
+          "Telling the client that smoking will definitely cause lung cancer",
+          "Assessing readiness to quit and offering resources for smoking cessation",
+          "Avoiding discussion of smoking to preserve the therapeutic relationship",
+          "Telling the client that smoking is their choice and not a nursing concern"
+        ],
+        correct: [1],
+        rationale:
+          "Health promotion includes assessing readiness to change and providing resources, using a nonjudgmental, supportive approach."
+      },
+      // 12 - Ch 9
+      {
+        chapterCode: "9",
+        type: "mcq",
+        stem: "A nursing student is experiencing stress before an exam and studies more carefully as a result. This is an example of:",
+        options: [
+          "Maladaptive stress",
+          "Eustress (beneficial stress)",
+          "Burnout",
+          "Post-traumatic stress"
+        ],
+        correct: [1],
+        rationale:
+          "Eustress is stress that has a positive effect, such as motivating a person to prepare and perform better."
+      },
+      // 13 - Ch 10
+      {
+        chapterCode: "10",
+        type: "mcq",
+        stem: "Which client statement is most concerning for possible major depressive disorder?",
+        options: [
+          "\"I’ve been more tired lately, probably because of work.\"",
+          "\"Sometimes I feel sad, but it passes when I talk to friends.\"",
+          "\"Nothing feels enjoyable anymore and I feel hopeless most days.\"",
+          "\"I get nervous before big presentations at work.\""
+        ],
+        correct: [2],
+        rationale:
+          "Persistent loss of interest (anhedonia) and feelings of hopelessness are key features associated with major depressive disorder."
+      },
+      // 14 - Ch 11
+      {
+        chapterCode: "11",
+        type: "mcq",
+        stem: "A family is adapting to a new diagnosis of diabetes in their 10-year-old child. Which nursing intervention best supports family health?",
+        options: [
+          "Teaching only the child how to manage the condition",
+          "Encouraging family members to attend diabetes education sessions together",
+          "Telling the parents to avoid discussing the illness to protect the child",
+          "Recommending that parents manage all care without involving the child"
+        ],
+        correct: [1],
+        rationale:
+          "Family-centered education promotes shared understanding, coping, and collaboration in managing chronic conditions."
+      },
+      // 15 - Ch 13 Spirituality
+      {
+        chapterCode: "13",
+        type: "mcq",
+        stem: "A hospitalized client asks the nurse to pray with them before surgery. The nurse is uncomfortable with prayer but wants to support the client’s spiritual needs. What is the best response?",
+        options: [
+          "\"I don’t pray with clients, but I’ll ask the chaplain to visit you right away.\"",
+          "\"Prayer isn’t part of nursing care, but you can pray on your own.\"",
+          "\"I’ll lead the prayer for you so you feel better.\"",
+          "\"You should ask your family to do that instead.\""
+        ],
+        correct: [0],
+        rationale:
+          "Respecting spiritual needs includes facilitating access to spiritual care providers when the nurse is uncomfortable or the request is beyond their role."
+      },
+      // 16–17 Ch 14 Loss
+      {
+        chapterCode: "14",
+        type: "mcq",
+        stem: "A client whose spouse died 2 weeks ago says, \"I feel numb and can’t believe this is real.\" The nurse recognizes this as which phase of normal grief?",
+        options: [
+          "Reorganization",
+          "Shock and disbelief",
+          "Yearning and searching",
+          "Acceptance"
+        ],
+        correct: [1],
+        rationale:
+          "Early phases of normal grief often include shock, disbelief, and a sense of unreality."
+      },
+      {
+        chapterCode: "14",
+        type: "mcq",
+        stem: "Which nursing statement best supports a client experiencing anticipatory grief as their parent is dying?",
+        options: [
+          "\"Try not to be sad until your parent actually passes.\"",
+          "\"Tell me about your parent and what you’re feeling right now.\"",
+          "\"You need to be strong for your family and not cry.\"",
+          "\"You should focus only on the positive memories and ignore the rest.\""
+        ],
+        correct: [1],
+        rationale:
+          "Encouraging the client to express feelings and share memories supports healthy grieving."
+      },
+      // 18 - Ch 15 Communication
+      {
+        chapterCode: "15",
+        type: "mcq",
+        stem: "Which nurse statement is an example of therapeutic communication?",
+        options: [
+          "\"Why did you wait so long to come to the hospital?\"",
+          "\"I understand exactly how you feel.\"",
+          "\"Tell me more about what concerns you the most right now.\"",
+          "\"Don’t worry; everything will be fine.\""
+        ],
+        correct: [2],
+        rationale:
+          "Open-ended prompts such as \"Tell me more\" encourage clients to explore and express their feelings and concerns."
+      },
+      // 19 - Ch 16 Patient Education (SATA)
+      {
+        chapterCode: "16",
+        type: "sata",
+        stem: "Which strategies will best support effective patient teaching for an adult with newly diagnosed hypertension? Select all that apply.",
+        options: [
+          "Assessing the client’s preferred learning style and readiness to learn",
+          "Using medical terminology to sound professional",
+          "Providing written materials in the client’s preferred language",
+          "Teaching everything in one long session to be efficient",
+          "Asking the client to repeat back key points in their own words"
+        ],
+        correct: [0, 2, 4],
+        rationale:
+          "Assessing readiness, using understandable and linguistically appropriate materials, and using teach-back all enhance learning and retention."
+      },
+      // 20 - Ch 17 Documentation
+      {
+        chapterCode: "17",
+        type: "mcq",
+        stem: "Which nursing entry is most appropriate for legal and professional documentation?",
+        options: [
+          "\"Client being difficult and refusing all care.\"",
+          "\"Client states, 'I don’t want to take that medication,' and refused the 0900 dose of lisinopril. Provider notified.\"",
+          "\"Client is mad and noncompliant with treatment.\"",
+          "\"Client is ungrateful and demanding.\""
+        ],
+        correct: [1],
+        rationale:
+          "Documentation should be objective, factual, and include client statements and nurse actions, avoiding judgmental language."
+      },
+      // 21 - Ch 18 Vital Signs (SATA)
+      {
+        chapterCode: "18",
+        type: "sata",
+        stem: "Which findings are within normal limits for a healthy adult at rest? Select all that apply.",
+        options: [
+          "Temperature 98.4°F (36.9°C) orally",
+          "Respiratory rate 10 breaths/min",
+          "Apical pulse 78 beats/min and regular",
+          "Blood pressure 138/88 mm Hg",
+          "Oxygen saturation 92% on room air"
+        ],
+        correct: [0, 2, 3],
+        rationale:
+          "Typical adult norms: T ~96.8–100.4°F, HR 60–100, RR 12–20, BP <140/90 (ideally <120/80), SpO₂ usually ≥95% in healthy adults."
+      },
+      // 22–25 Ch 19 Health Assessment
+      {
+        chapterCode: "19",
+        type: "mcq",
+        stem: "During a head-to-toe assessment, which of the following should the nurse perform first?",
+        options: [
+          "Palpate the abdomen",
+          "Inspect the general appearance and behavior",
+          "Auscultate lung sounds",
+          "Percuss the sinuses"
+        ],
+        correct: [1],
+        rationale:
+          "Assessment generally begins with inspection, including overall appearance, posture, and behavior."
+      },
+      {
+        chapterCode: "19",
+        type: "mcq",
+        stem: "Which assessment finding is most concerning and requires immediate follow-up?",
+        options: [
+          "Skin that is warm and dry to touch",
+          "Capillary refill less than 2 seconds",
+          "Unilateral pupil dilation that does not react to light",
+          "Respirations 16 and regular"
+        ],
+        correct: [2],
+        rationale:
+          "A unilateral fixed and dilated pupil may indicate increased intracranial pressure or neurologic emergency and requires immediate intervention."
+      },
+      {
+        chapterCode: "19",
+        type: "mcq",
+        stem: "Which technique is correct when auscultating lung sounds?",
+        options: [
+          "Listening through the client’s gown to maintain privacy",
+          "Using the diaphragm of the stethoscope on bare skin",
+          "Asking the client to take shallow breaths through the nose",
+          "Placing the stethoscope only over the upper lobes"
+        ],
+        correct: [1],
+        rationale:
+          "The diaphragm is used on bare skin to best hear high-pitched breath sounds across anterior and posterior lung fields."
+      },
+      {
+        chapterCode: "19",
+        type: "mcq",
+        stem: "The nurse assesses a client’s radial pulse and notes it is irregular. What should the nurse do next?",
+        options: [
+          "Document \"irregular\" and continue with the exam",
+          "Recheck the radial pulse for 15 seconds",
+          "Assess the apical pulse for a full 60 seconds",
+          "Apply oxygen at 2 L/min via nasal cannula"
+        ],
+        correct: [2],
+        rationale:
+          "An irregular radial pulse requires a more accurate apical pulse count over a full minute."
+      },
+      // 26–27 Ch 20 Asepsis
+      {
+        chapterCode: "20",
+        type: "mcq",
+        stem: "Which action by the nurse breaks sterile technique?",
+        options: [
+          "Keeping hands above the waist and in view",
+          "Touching the outer 1-inch edge of a sterile field to adjust it",
+          "Reaching across the sterile field to grab an item",
+          "Opening a sterile package away from the body first"
+        ],
+        correct: [2],
+        rationale:
+          "Reaching over a sterile field contaminates it. The outer 1 inch is considered contaminated and can be touched."
+      },
+      {
+        chapterCode: "20",
+        type: "mcq",
+        stem: "Which client is at greatest risk for developing a healthcare-associated infection (HAI)?",
+        options: [
+          "A 25-year-old with a sprained ankle",
+          "A 70-year-old with a Foley catheter and central line",
+          "A 40-year-old receiving oral antibiotics",
+          "A 16-year-old with a wrist fracture in a cast"
+        ],
+        correct: [1],
+        rationale:
+          "Invasive devices such as urinary catheters and central lines increase the risk for HAIs."
+      },
+      // 28–31 Ch 21 Safety
+      {
+        chapterCode: "21",
+        type: "mcq",
+        stem: "The nurse is caring for an unsteady client at high risk for falls. Which intervention is most appropriate?",
+        options: [
+          "Keep all side rails up at all times",
+          "Place the call bell and personal items within easy reach",
+          "Encourage the client to ambulate without assistance to build confidence",
+          "Turn off the bed alarm at night to allow uninterrupted sleep"
+        ],
+        correct: [1],
+        rationale:
+          "Keeping items and the call bell within reach promotes safety and reduces the risk of falls."
+      },
+      {
+        chapterCode: "21",
+        type: "mcq",
+        stem: "Which order should the nurse question for a client who is confused and frequently attempts to leave the bed?",
+        options: [
+          "Bed in low position with wheels locked",
+          "Hourly rounding by staff",
+          "Continuous use of restraints without reassessment",
+          "Use of a bed alarm"
+        ],
+        correct: [2],
+        rationale:
+          "Restraints must be used only when necessary, require frequent reassessment, and should follow strict guidelines and alternatives."
+      },
+      {
+        chapterCode: "21",
+        type: "mcq",
+        stem: "In case of a hospital fire, what is the correct initial action using the RACE acronym?",
+        options: [
+          "Extinguish the fire with a fire extinguisher",
+          "Rescue clients in immediate danger",
+          "Alarm by pulling the fire alarm",
+          "Contain the fire by closing doors"
+        ],
+        correct: [1],
+        rationale:
+          "RACE: Rescue, Alarm, Contain, Extinguish/Evacuate. Clients in immediate danger must be moved first."
+      },
+      {
+        chapterCode: "21",
+        type: "mcq",
+        stem: "Which is the safest way to identify a client before medication administration?",
+        options: [
+          "Ask the client their name and compare it with the room number",
+          "Check the name on the bed and compare with the medication label",
+          "Use two identifiers such as full name and date of birth and compare with the armband and MAR",
+          "Ask the client if they are the person listed on the medication record"
+        ],
+        correct: [2],
+        rationale:
+          "Two identifiers (e.g., name and DOB) cross-checked with the armband and MAR prevent misidentification."
+      },
+      // 32–33 Ch 22 Hygiene
+      {
+        chapterCode: "22",
+        type: "mcq",
+        stem: "Which intervention is most appropriate for providing oral care to an unconscious client?",
+        options: [
+          "Position the client supine with the head of bed flat",
+          "Use large amounts of water to rinse the mouth",
+          "Turn the client to the side and use minimal fluid with suction available",
+          "Place the client in high Fowler position"
+        ],
+        correct: [2],
+        rationale:
+          "Side-lying positioning and minimal fluid with suction reduce aspiration risk during oral care for unconscious clients."
+      },
+      {
+        chapterCode: "22",
+        type: "mcq",
+        stem: "Which client is most in need of perineal care?",
+        options: [
+          "A client who is independently ambulatory and toileting",
+          "A client with urinary incontinence and moisture-associated skin damage",
+          "A client with an IV in place",
+          "A client admitted for a minor hand injury"
+        ],
+        correct: [1],
+        rationale:
+          "Incontinence increases moisture and risk for skin breakdown, requiring frequent and gentle perineal care."
+      },
+      // 34–39 Ch 23 Medications (include SATA & scenario)
+      {
+        chapterCode: "23",
+        type: "sata",
+        stem: "Which are components of the \"six rights\" of medication administration? Select all that apply.",
+        options: [
+          "Right drug",
+          "Right client",
+          "Right dose",
+          "Right diagnosis",
+          "Right route",
+          "Right time",
+          "Right documentation"
+        ],
+        correct: [0, 1, 2, 4, 5, 6],
+        rationale:
+          "The classic \"six rights\" of medication administration are right drug, right client (patient), right dose, right route, right time, and right documentation. Diagnosis is important but is not one of the six rights."
+      },
+      {
+        chapterCode: "23",
+        type: "mcq",
+        stem: "The provider prescribes amoxicillin 500 mg PO every 8 hours. The available tablets are 250 mg each. How many tablets should the nurse administer per dose?",
+        options: [
+          "1 tablet",
+          "2 tablets",
+          "3 tablets",
+          "4 tablets"
+        ],
+        correct: [1],
+        rationale:
+          "500 mg ÷ 250 mg per tablet = 2 tablets."
+      },
+      {
+        chapterCode: "23",
+        type: "mcq",
+        stem: "Before administering a beta-blocker, which assessment is most important?",
+        options: [
+          "Respiratory rate",
+          "Temperature",
+          "Apical pulse and blood pressure",
+          "Bowel sounds"
+        ],
+        correct: [2],
+        rationale:
+          "Beta-blockers can decrease heart rate and blood pressure; apical pulse and BP should be assessed before administration."
+      },
+      {
+        chapterCode: "23",
+        type: "mcq",
+        stem: "A client receiving IV antibiotics develops wheezing, dyspnea, and hypotension. What is the nurse’s priority action?",
+        options: [
+          "Slow the infusion rate",
+          "Stop the infusion and notify the provider",
+          "Document the reaction and monitor the client",
+          "Administer the next scheduled dose on time"
+        ],
+        correct: [1],
+        rationale:
+          "These signs suggest a possible anaphylactic reaction. The priority is to stop the medication, maintain airway, and notify the provider."
+      },
+      {
+        chapterCode: "23",
+        type: "mcq",
+        stem: "Which route of medication administration has the fastest onset of action?",
+        options: [
+          "Oral",
+          "Subcutaneous",
+          "Intramuscular",
+          "Intravenous"
+        ],
+        correct: [3],
+        rationale:
+          "IV medications enter the bloodstream directly and have the most rapid onset."
+      },
+      {
+        chapterCode: "23",
+        type: "mcq",
+        stem: "Which statement indicates that a client understands how to use a metered-dose inhaler correctly?",
+        options: [
+          "\"I should exhale, place the inhaler in my mouth, press the canister, and breathe in slowly and deeply.\"",
+          "\"I should breathe out, spray the inhaler into the air, and then breathe normally.\"",
+          "\"I should pump the inhaler several times quickly while breathing in.\"",
+          "\"I don’t need to rinse my mouth after using a steroid inhaler.\""
+        ],
+        correct: [0],
+        rationale:
+          "Proper technique is slow, deep inhalation with actuation; mouth rinsing is recommended after steroid inhalers to reduce thrush."
+      },
+      // 40–41 Ch 24 Nutrition
+      {
+        chapterCode: "24",
+        type: "mcq",
+        stem: "Which breakfast selection indicates understanding of a cardiac (low-saturated-fat) diet?",
+        options: [
+          "Bacon, fried eggs, and buttered toast",
+          "Oatmeal with berries and skim milk",
+          "Sausage biscuit and whole milk",
+          "Doughnut and chocolate milk"
+        ],
+        correct: [1],
+        rationale:
+          "Oatmeal, berries, and skim milk are lower in saturated fat and promote heart health."
+      },
+      {
+        chapterCode: "24",
+        type: "mcq",
+        stem: "A client on a clear liquid diet may receive which item?",
+        options: [
+          "Chicken broth",
+          "Milkshake",
+          "Cream of tomato soup",
+          "Orange juice with pulp"
+        ],
+        correct: [0],
+        rationale:
+          "Clear liquids include items like clear broth, clear juices without pulp, gelatin, and tea or coffee without cream."
+      },
+      // 42–43 Ch 25 Urinary Elimination
+      {
+        chapterCode: "25",
+        type: "mcq",
+        stem: "Which finding is most suggestive of a urinary tract infection (UTI) in an older adult?",
+        options: [
+          "Clear, pale yellow urine",
+          "Sudden onset confusion and cloudy urine",
+          "Urine output of 1500 mL/day",
+          "Urinary frequency with odorless urine"
+        ],
+        correct: [1],
+        rationale:
+          "In older adults, UTI may present with acute confusion, along with changes in urine such as cloudiness or odor."
+      },
+      {
+        chapterCode: "25",
+        type: "mcq",
+        stem: "Which action is most important when collecting a midstream (clean-catch) urine specimen?",
+        options: [
+          "Collecting the first urine that leaves the urethra",
+          "Having the client void a small amount, then collect the specimen",
+          "Placing the container against the skin before cleaning the perineal area",
+          "Using urine from the bedside drainage bag"
+        ],
+        correct: [1],
+        rationale:
+          "For a clean-catch specimen, the client begins voiding, then the midstream urine is collected, reducing contamination."
+      },
+      // 44–45 Ch 26 Bowel Elimination
+      {
+        chapterCode: "26",
+        type: "mcq",
+        stem: "Which instruction should the nurse give for a fecal occult blood test (guaiac test) at home?",
+        options: [
+          "Avoid red meat and vitamin C supplements for several days before the test",
+          "Use only the first stool of the day for testing",
+          "Stop all medications before the test",
+          "The test can be done once and is always definitive"
+        ],
+        correct: [0],
+        rationale:
+          "Red meat and vitamin C can cause false test results and are typically restricted before fecal occult blood testing."
+      },
+      {
+        chapterCode: "26",
+        type: "mcq",
+        stem: "A client has not had a bowel movement in 3 days and reports hard, dry stool. Which intervention is most appropriate?",
+        options: [
+          "Encourage increased fluid and fiber intake if not contraindicated",
+          "Restrict fluids to prevent diarrhea",
+          "Administer antidiarrheal medication",
+          "Encourage prolonged bedrest"
+        ],
+        correct: [0],
+        rationale:
+          "Constipation is helped by adequate fluid, fiber, and activity, as appropriate."
+      },
+      // 46 - Ch 27 Sensation
+      {
+        chapterCode: "27",
+        type: "mcq",
+        stem: "Which intervention is most appropriate for a client with decreased peripheral sensation in the feet due to neuropathy?",
+        options: [
+          "Encourage walking barefoot at home",
+          "Use hot water bottles to warm the feet",
+          "Inspect feet daily for injuries and wear well-fitting shoes",
+          "Soak feet daily in very hot water"
+        ],
+        correct: [2],
+        rationale:
+          "Neuropathy increases risk for unnoticed injuries; daily inspection and protective footwear are essential."
+      },
+      // 47 - Ch 28 Pain
+      {
+        chapterCode: "28",
+        type: "mcq",
+        stem: "A client rates their postoperative pain as 8/10. The nurse observes the client lying quietly with eyes closed. What should the nurse do?",
+        options: [
+          "Assume the client is exaggerating the pain",
+          "Administer ordered pain medication based on the client’s report",
+          "Wait until the client appears to be in visible distress",
+          "Tell the client that 8/10 is too high since they look relaxed"
+        ],
+        correct: [1],
+        rationale:
+          "Pain is subjective; the client’s self-report is the most reliable indicator and should guide pain management."
+      },
+      // 48–49 Ch 29 Physical Activity
+      {
+        chapterCode: "29",
+        type: "mcq",
+        stem: "Which intervention helps prevent complications of immobility in a postoperative client on bedrest?",
+        options: [
+          "Encouraging deep breathing and coughing exercises",
+          "Limiting fluid intake",
+          "Discouraging range-of-motion exercises",
+          "Keeping the head of bed flat at all times"
+        ],
+        correct: [0],
+        rationale:
+          "Deep breathing and coughing help prevent atelectasis and pneumonia, common complications of immobility."
+      },
+      {
+        chapterCode: "29",
+        type: "mcq",
+        stem: "Which statement indicates a correct understanding of using a walker?",
+        options: [
+          "\"I should move the walker and my weak leg forward together, then my stronger leg.\"",
+          "\"I should keep the walker far in front of me and walk quickly.\"",
+          "\"I should carry the walker slightly above the ground while walking.\"",
+          "\"I should always step ahead of the walker before moving it.\""
+        ],
+        correct: [0],
+        rationale:
+          "Proper technique: move the walker and weaker leg forward, then bring the stronger leg forward."
+      },
+      // 50–51 Ch 30 Sexual Health
+      {
+        chapterCode: "30",
+        type: "mcq",
+        stem: "A client taking an antihypertensive reports decreased sexual desire. What is the nurse’s best response?",
+        options: [
+          "\"That’s not related to your medication.\"",
+          "\"This is common; you should just accept it.\"",
+          "\"Let’s talk with your provider about possible alternatives or adjustments.\"",
+          "\"You should stop taking the medication for a few days to see if it improves.\""
+        ],
+        correct: [2],
+        rationale:
+          "Some antihypertensives affect sexual function; collaboration with the provider may allow adjustments while maintaining safety."
+      },
+      {
+        chapterCode: "30",
+        type: "mcq",
+        stem: "Which nursing action best demonstrates a nonjudgmental attitude when assessing sexual health?",
+        options: [
+          "Assuming the client is heterosexual unless told otherwise",
+          "Using inclusive language and asking open-ended questions",
+          "Avoiding questions about sexual health to prevent embarrassment",
+          "Telling the client how they should behave sexually"
+        ],
+        correct: [1],
+        rationale:
+          "Inclusive, open-ended questions support a nonjudgmental, client-centered approach to sexual health."
+      },
+      // 52 - Ch 31 Sleep & Rest
+      {
+        chapterCode: "31",
+        type: "mcq",
+        stem: "A hospitalized client reports difficulty sleeping. Which intervention should the nurse implement first?",
+        options: [
+          "Request a prescription for a sedative-hypnotic",
+          "Encourage caffeine intake to stay awake during the day",
+          "Cluster nursing care to minimize nighttime interruptions",
+          "Increase vital sign checks during the night"
+        ],
+        correct: [2],
+        rationale:
+          "Nonpharmacologic sleep promotion interventions such as clustering care to reduce interruptions are first-line strategies."
+      },
+      // 53–57 Ch 32 Skin Integrity & Wound Healing (include SATA)
+      {
+        chapterCode: "32",
+        type: "sata",
+        stem: "Which clients are at increased risk for pressure injury development? Select all that apply.",
+        options: [
+          "A client who is incontinent of urine",
+          "A client who is paralyzed and unable to reposition independently",
+          "A client who ambulates frequently and independently",
+          "A client with poor nutritional intake and low albumin levels",
+          "A client with well-controlled diabetes and intact sensation"
+        ],
+        correct: [0, 1, 3],
+        rationale:
+          "Moisture, immobility, and poor nutrition increase risk for pressure injuries."
+      },
+      {
+        chapterCode: "32",
+        type: "mcq",
+        stem: "Which finding is most consistent with a Stage 2 pressure injury?",
+        options: [
+          "Intact skin with non-blanchable redness",
+          "Full-thickness tissue loss with exposed bone or tendon",
+          "Partial-thickness loss of dermis presenting as a shallow open ulcer",
+          "Full-thickness skin loss with visible subcutaneous fat"
+        ],
+        correct: [2],
+        rationale:
+          "Stage 2 involves partial-thickness loss of dermis, often appearing as a shallow open ulcer or blister."
+      },
+      {
+        chapterCode: "32",
+        type: "mcq",
+        stem: "Which intervention is most appropriate for preventing heels from developing pressure injuries?",
+        options: [
+          "Placing pillows directly under the knees",
+          "Keeping heels off the bed using pillows or heel protectors",
+          "Massaging reddened areas vigorously",
+          "Positioning the client only supine"
+        ],
+        correct: [1],
+        rationale:
+          "Offloading pressure from heels by floating them or using protectors reduces risk."
+      },
+      {
+        chapterCode: "32",
+        type: "mcq",
+        stem: "A client with a surgical wound has increased drainage and redness at the incision line on postoperative day 3. What is the nurse’s best action?",
+        options: [
+          "Document the findings as expected healing",
+          "Notify the provider of possible wound infection",
+          "Remove the dressing and leave the wound open to air",
+          "Ignore the findings unless the client has a fever"
+        ],
+        correct: [1],
+        rationale:
+          "Increasing redness and drainage may indicate infection and should be reported promptly."
+      },
+      {
+        chapterCode: "32",
+        type: "mcq",
+        stem: "Which nutrient is most important to support wound healing?",
+        options: [
+          "Vitamin C and protein",
+          "Simple sugars",
+          "Sodium",
+          "Caffeine"
+        ],
+        correct: [0],
+        rationale:
+          "Protein supports tissue repair; vitamin C is essential for collagen synthesis and wound healing."
+      },
+      // 58–62 Ch 33 Oxygenation (include labs/vitals scenario)
+      {
+        chapterCode: "33",
+        type: "sata",
+        stem: "Which assessment findings may indicate hypoxia in an adult client? Select all that apply.",
+        options: [
+          "Restlessness and anxiety",
+          "Cyanosis of lips and nail beds",
+          "Bradypnea (respiratory rate 8/min)",
+          "Clear speech and oriented behavior",
+          "SpO₂ 89% on room air"
+        ],
+        correct: [0, 1, 2, 4],
+        rationale:
+          "Hypoxia may present with restlessness, cyanosis, abnormal respiratory rate, and low oxygen saturation."
+      },
+      {
+        chapterCode: "33",
+        type: "mcq",
+        chart:
+`Client Vitals:
+HR 112 bpm, RR 26/min, BP 138/84 mm Hg, SpO₂ 88% on room air.
+Lung sounds: crackles at bases bilaterally.`,
+        stem: "Based on this assessment, what is the nurse’s priority action?",
+        options: [
+          "Encourage the client to drink more fluids",
+          "Apply supplemental oxygen as ordered and elevate the head of bed",
+          "Place the client in Trendelenburg position",
+          "Increase the IV rate without a provider order"
+        ],
+        correct: [1],
+        rationale:
+          "Low SpO₂ and increased work of breathing require oxygen therapy and positioning to improve ventilation and oxygenation."
+      },
+      {
+        chapterCode: "33",
+        type: "mcq",
+        stem: "Which device is most appropriate to deliver low-flow oxygen (1–6 L/min) to a stable adult client?",
+        options: [
+          "Nonrebreather mask",
+          "Venturi mask",
+          "Nasal cannula",
+          "Bag-valve-mask device"
+        ],
+        correct: [2],
+        rationale:
+          "Nasal cannula is appropriate for low-flow oxygen delivery to stable clients."
+      },
+      {
+        chapterCode: "33",
+        type: "mcq",
+        stem: "Which instruction should the nurse give to a client using an incentive spirometer?",
+        options: [
+          "\"Exhale quickly into the mouthpiece as hard as you can.\"",
+          "\"Inhale slowly and deeply through the mouthpiece, then hold your breath for a few seconds.\"",
+          "\"Use the device only once a day.\"",
+          "\"You do not need to use this if you are not in pain.\""
+        ],
+        correct: [1],
+        rationale:
+          "The client should take slow, deep inspirations and hold briefly to promote lung expansion and prevent atelectasis."
+      },
+      {
+        chapterCode: "33",
+        type: "mcq",
+        stem: "Which nursing intervention helps mobilize secretions in a client with thick sputum?",
+        options: [
+          "Restricting fluids",
+          "Encouraging increased oral fluid intake if not contraindicated",
+          "Discouraging coughing to avoid fatigue",
+          "Keeping the client completely flat in bed"
+        ],
+        correct: [1],
+        rationale:
+          "Adequate hydration thins secretions and makes them easier to expectorate."
+      },
+      // 63–65 Ch 34 Circulation & Perfusion (labs)
+      {
+        chapterCode: "34",
+        type: "mcq",
+        chart:
+`Lab values:
+Hemoglobin: 7.8 g/dL (normal ~12–16 g/dL F, 14–18 g/dL M)
+Hematocrit: 24%
+HR: 110 bpm, BP: 100/60 mm Hg`,
+        stem: "Which clinical manifestation is the nurse most likely to assess in this client?",
+        options: [
+          "Shortness of breath and fatigue with activity",
+          "Bradycardia and hypertension",
+          "Flushed skin and bounding pulses",
+          "Decreased oxygen demand and increased energy"
+        ],
+        correct: [0],
+        rationale:
+          "Low hemoglobin and hematocrit indicate anemia, which commonly causes fatigue, dyspnea, and tachycardia."
+      },
+      {
+        chapterCode: "34",
+        type: "mcq",
+        stem: "Which position promotes venous return and cardiac output in a hypotensive client?",
+        options: [
+          "High Fowler position",
+          "Supine with legs elevated",
+          "Trendelenburg with head down",
+          "Prone position"
+        ],
+        correct: [1],
+        rationale:
+          "Supine with legs elevated helps improve venous return and may support blood pressure."
+      },
+      {
+        chapterCode: "34",
+        type: "mcq",
+        stem: "Which lifestyle change is most important to reduce the risk of coronary artery disease?",
+        options: [
+          "Increase sodium intake",
+          "Quit smoking",
+          "Avoid all physical activity",
+          "Increase intake of saturated fats"
+        ],
+        correct: [1],
+        rationale:
+          "Smoking is a major modifiable risk factor for coronary artery disease; cessation significantly reduces risk."
+      },
+      // 66–72 Ch 35 Hydration & Homeostasis (include SATA & labs)
+      {
+        chapterCode: "35",
+        type: "sata",
+        stem: "Which signs and symptoms are consistent with fluid volume deficit in an adult? Select all that apply.",
+        options: [
+          "Dry mucous membranes",
+          "Tachycardia",
+          "Jugular vein distention",
+          "Orthostatic hypotension",
+          "Weight gain overnight"
+        ],
+        correct: [0, 1, 3],
+        rationale:
+          "Fluid volume deficit often presents with dry mucosa, tachycardia, decreased BP (especially orthostatic), and weight loss rather than gain."
+      },
+      {
+        chapterCode: "35",
+        type: "mcq",
+        chart:
+`Lab values:
+Na⁺: 150 mEq/L (normal ~135–145)
+K⁺: 4.0 mEq/L (normal ~3.5–5.0)
+Serum osmolality: elevated`,
+        stem: "Which provider order would the nurse anticipate for this client with hypernatremia?",
+        options: [
+          "Restrict free water intake",
+          "Administer isotonic normal saline only",
+          "Provide hypotonic IV fluids as prescribed and encourage oral fluids",
+          "Administer additional sodium tablets"
+        ],
+        correct: [2],
+        rationale:
+          "Hypernatremia is often treated with hypotonic fluids and increased free water to gradually correct the sodium level."
+      },
+      {
+        chapterCode: "35",
+        type: "mcq",
+        stem: "Which statement by a client on a potassium-wasting diuretic indicates a need for further teaching?",
+        options: [
+          "\"I will include bananas and oranges in my diet.\"",
+          "\"I will report muscle weakness or cramps to my provider.\"",
+          "\"I will avoid using salt substitutes without talking to my provider.\"",
+          "\"I will restrict all foods that contain potassium.\""
+        ],
+        correct: [3],
+        rationale:
+          "Potassium-wasting diuretics can cause hypokalemia; clients usually need adequate (not completely restricted) potassium intake."
+      },
+      {
+        chapterCode: "35",
+        type: "mcq",
+        stem: "A client receiving IV fluids develops crackles in the lungs and shortness of breath. What is the nurse’s priority action?",
+        options: [
+          "Increase the IV rate",
+          "Stop or slow the IV rate and notify the provider",
+          "Encourage the client to drink more fluids",
+          "Place the client in a supine position"
+        ],
+        correct: [1],
+        rationale:
+          "Signs of fluid volume excess (e.g., crackles, dyspnea) require reducing or stopping IV fluids and notifying the provider."
+      },
+      {
+        chapterCode: "35",
+        type: "mcq",
+        stem: "Which laboratory value is most concerning for a client receiving potassium supplements?",
+        options: [
+          "K⁺ 4.0 mEq/L",
+          "K⁺ 3.6 mEq/L",
+          "K⁺ 5.8 mEq/L",
+          "K⁺ 4.2 mEq/L"
+        ],
+        correct: [2],
+        rationale:
+          "Normal serum potassium is about 3.5–5.0 mEq/L. A level of 5.8 mEq/L indicates hyperkalemia, which can cause dysrhythmias."
+      },
+      {
+        chapterCode: "35",
+        type: "mcq",
+        stem: "Which client is at highest risk for dehydration?",
+        options: [
+          "A healthy adult who drank less water this morning",
+          "An older adult with diarrhea and vomiting for 2 days",
+          "A teenager who drank a sports drink after exercise",
+          "A child with adequate fluid intake and normal output"
+        ],
+        correct: [1],
+        rationale:
+          "Older adults with GI fluid losses are at significant risk for dehydration."
+      },
+      {
+        chapterCode: "35",
+        type: "mcq",
+        stem: "Which daily weight change would be most concerning for possible fluid retention?",
+        options: [
+          "0.2 lb (0.1 kg) gain",
+          "1 lb (0.45 kg) gain",
+          "3 lb (1.36 kg) gain in 24 hours",
+          "1 lb (0.45 kg) loss"
+        ],
+        correct: [2],
+        rationale:
+          "A weight gain of about 2–3 lb in 24 hours may indicate fluid retention and requires further evaluation."
+      },
+      // 73–76 Ch 36 Surgical Care (include SATA)
+      {
+        chapterCode: "36",
+        type: "sata",
+        stem: "Which findings in the immediate postoperative period require the nurse to notify the provider? Select all that apply.",
+        options: [
+          "Respiratory rate 8/min",
+          "Oxygen saturation 88% on 2 L nasal cannula",
+          "Mild serosanguinous drainage on the surgical dressing",
+          "New onset confusion and inability to arouse",
+          "Urine output 30 mL/hr"
+        ],
+        correct: [0, 1, 3],
+        rationale:
+          "Respiratory depression, low oxygen saturation, and decreased level of consciousness are priority concerns in the immediate postop period."
+      },
+      {
+        chapterCode: "36",
+        type: "mcq",
+        stem: "Which intervention helps prevent postoperative deep vein thrombosis (DVT)?",
+        options: [
+          "Encouraging early ambulation as ordered",
+          "Restricting fluids",
+          "Keeping the client on strict bedrest",
+          "Avoiding leg exercises"
+        ],
+        correct: [0],
+        rationale:
+          "Early ambulation and leg exercises promote venous return and help prevent DVT."
+      },
+      {
+        chapterCode: "36",
+        type: "mcq",
+        stem: "A postoperative client reports sudden incision pain and the nurse notes loops of bowel protruding through the incision. What should the nurse do first?",
+        options: [
+          "Attempt to push the bowel back into the incision",
+          "Cover the wound with sterile saline-moistened gauze and notify the provider",
+          "Apply a dry sterile dressing and bind it tightly",
+          "Have the client sit upright in a chair"
+        ],
+        correct: [1],
+        rationale:
+          "Evisceration is an emergency. The nurse should cover the organs with sterile saline-moistened dressings, keep the client NPO, and notify the provider."
+      },
+      {
+        chapterCode: "36",
+        type: "mcq",
+        stem: "Which statement indicates that a client understands preoperative teaching about incentive spirometry?",
+        options: [
+          "\"I will use the device once after surgery.\"",
+          "\"I will use it every 1–2 hours while awake after surgery.\"",
+          "\"I only need to use it if I feel short of breath.\"",
+          "\"I don’t need to use it if I am in pain.\""
+        ],
+        correct: [1],
+        rationale:
+          "Frequent use (e.g., every 1–2 hours) after surgery helps prevent atelectasis and pneumonia."
+      },
+      // 77 - Ch 37 Community Health
+      {
+        chapterCode: "37",
+        type: "mcq",
+        stem: "A home health nurse is visiting a client with limited mobility who lives alone. Which intervention best promotes safety in the home?",
+        options: [
+          "Encouraging the client to store items on high shelves",
+          "Suggesting removal of loose rugs and clutter in walkways",
+          "Turning off all lights at night to save energy",
+          "Discouraging use of assistive devices"
+        ],
+        correct: [1],
+        rationale:
+          "Removing tripping hazards such as loose rugs and clutter reduces fall risk in the home environment."
+      },
+      // 78–79 Ch 38 Informatics (SATA)
+      {
+        chapterCode: "38",
+        type: "sata",
+        stem: "Which actions by the nurse help protect client confidentiality when using an electronic health record (EHR)? Select all that apply.",
+        options: [
+          "Logging off the computer when leaving the workstation",
+          "Sharing passwords only with trusted coworkers",
+          "Positioning the monitor so others cannot easily view it",
+          "Using strong, unique passwords",
+          "Accessing client records out of curiosity"
+        ],
+        correct: [0, 2, 3],
+        rationale:
+          "Confidentiality is protected by secure passwords, logging off, and positioning screens to limit unauthorized viewing; sharing passwords and accessing records without need are violations."
+      },
+      {
+        chapterCode: "38",
+        type: "mcq",
+        stem: "Which is a primary benefit of using standardized nursing terminologies and electronic documentation?",
+        options: [
+          "Makes documentation optional",
+          "Improves data retrieval, quality improvement, and research",
+          "Eliminates the need for interprofessional communication",
+          "Allows nurses to avoid care planning"
+        ],
+        correct: [1],
+        rationale:
+          "Standardized language and electronic documentation improve clarity, data analysis, and quality improvement."
+      },
+      // 80 - Ch 39 Legal Accountability
+      {
+        chapterCode: "39",
+        type: "mcq",
+        stem: "Which situation is an example of negligence?",
+        options: [
+          "A nurse follows the five rights of medication administration",
+          "A nurse fails to put the bed in the lowest position and the client falls",
+          "A nurse obtains informed consent before a procedure",
+          "A nurse questions a medication order that seems unsafe"
+        ],
+        correct: [1],
+        rationale:
+          "Negligence occurs when the nurse fails to act as a reasonably prudent nurse would, resulting in harm or risk of harm, such as not maintaining bed safety."
+      },
+      // 81–82 Ch 40 Leading & Managing (SATA)
+      {
+        chapterCode: "40",
+        type: "sata",
+        stem: "Which tasks are appropriate for the registered nurse (RN) to delegate to an unlicensed assistive personnel (UAP)? Select all that apply.",
+        options: [
+          "Obtaining routine vital signs on a stable client",
+          "Completing the initial admission assessment",
+          "Assisting a client with bathing and hygiene",
+          "Teaching a client about a new medication",
+          "Ambulating a stable client with a gait belt"
+        ],
+        correct: [0, 2, 4],
+        rationale:
+          "The UAP can perform tasks that are noninvasive, routine, and have predictable outcomes; the RN retains responsibility for assessment, teaching, and clinical judgment."
+      },
+      {
+        chapterCode: "40",
+        type: "mcq",
+        stem: "Which leadership style involves the nurse including the staff in decision-making about changes to unit procedures?",
+        options: [
+          "Autocratic",
+          "Democratic (participative)",
+          "Laissez-faire",
+          "Bureaucratic"
+        ],
+        correct: [1],
+        rationale:
+          "Democratic leaders encourage participation and shared decision-making with team members."
+      },
+      // 83–85 Pharmacology
+      {
+        chapterCode: "PHARM",
+        type: "mcq",
+        stem: "A client taking an opioid analgesic for postoperative pain is at greatest risk for which adverse effect?",
+        options: [
+          "Hypertension",
+          "Respiratory depression",
+          "Increased urine output",
+          "Insomnia"
+        ],
+        correct: [1],
+        rationale:
+          "Opioids can depress the central nervous system, leading to respiratory depression, which is a serious adverse effect."
+      },
+      {
+        chapterCode: "PHARM",
+        type: "mcq",
+        stem: "A client taking a loop diuretic such as furosemide should be monitored for which electrolyte imbalance?",
+        options: [
+          "Hyperkalemia",
+          "Hypokalemia",
+          "Hypernatremia",
+          "Hypercalcemia"
+        ],
+        correct: [1],
+        rationale:
+          "Loop diuretics can cause potassium loss, leading to hypokalemia."
+      },
+      {
+        chapterCode: "PHARM",
+        type: "mcq",
+        stem: "Which instruction is most important for a client taking warfarin?",
+        options: [
+          "Avoid foods that contain any vitamin C",
+          "Report any unusual bleeding or bruising to the provider",
+          "Take the medication only when feeling unwell",
+          "Double the dose if a dose is missed"
+        ],
+        correct: [1],
+        rationale:
+          "Warfarin increases bleeding risk; clients should promptly report signs of bleeding."
+      },
+      // 86–100 Math (open numeric)
+      {
+        chapterCode: "MATH",
+        type: "math",
+        stem: "The provider prescribes ampicillin 1 g IV every 8 hours. The pharmacy sends a vial labeled 2 g/100 mL. How many mL will you administer for one dose? (Round to the nearest whole number.)",
+        correctValue: 50,
+        tolerance: 0.5,
+        rationale:
+          "1 g is half of 2 g. 100 mL × 1/2 = 50 mL."
+      },
+      {
+        chapterCode: "MATH",
+        type: "math",
+        stem: "The provider orders heparin 5,000 units subcut every 12 hours. The vial is labeled 10,000 units/mL. How many mL will you administer per dose? (Round to the nearest tenth.)",
+        correctValue: 0.5,
+        tolerance: 0.05,
+        rationale:
+          "5,000 units ÷ 10,000 units/mL = 0.5 mL."
+      },
+      {
+        chapterCode: "MATH",
+        type: "math",
+        stem: "The provider orders 650 mg of acetaminophen PO. The tablets available are 325 mg each. How many tablets will you administer? (Round to the nearest whole tablet.)",
+        correctValue: 2,
+        tolerance: 0.1,
+        rationale:
+          "650 mg ÷ 325 mg = 2 tablets."
+      },
+      {
+        chapterCode: "MATH",
+        type: "math",
+        stem: "Order: D5W 1,000 mL IV to infuse over 8 hours. What is the pump rate in mL/hr? (Round to the nearest whole number.)",
+        correctValue: 125,
+        tolerance: 0.5,
+        rationale:
+          "1,000 mL ÷ 8 hr = 125 mL/hr."
+      },
+      {
+        chapterCode: "MATH",
+        type: "math",
+        stem: "Order: 250 mL IV antibiotic to infuse over 2 hours. What is the pump rate in mL/hr? (Round to the nearest whole number.)",
+        correctValue: 125,
+        tolerance: 0.5,
+        rationale:
+          "250 mL ÷ 2 hr = 125 mL/hr."
+      },
+      {
+        chapterCode: "MATH",
+        type: "math",
+        stem: "Order: morphine 4 mg IV push. The vial is labeled 10 mg/mL. How many mL will you administer? (Round to the nearest tenth.)",
+        correctValue: 0.4,
+        tolerance: 0.05,
+        rationale:
+          "4 mg ÷ 10 mg/mL = 0.4 mL."
+      },
+      {
+        chapterCode: "MATH",
+        type: "math",
+        stem: "Order: furosemide 60 mg IV. Available: 10 mg/mL. How many mL will you administer? (Round to the nearest whole number.)",
+        correctValue: 6,
+        tolerance: 0.5,
+        rationale:
+          "60 mg ÷ 10 mg/mL = 6 mL."
+      },
+      {
+        chapterCode: "MATH",
+        type: "math",
+        stem: "Order: Potassium chloride 20 mEq in 100 mL NS to infuse over 1 hour. What is the pump rate in mL/hr? (Round to the nearest whole number.)",
+        correctValue: 100,
+        tolerance: 0.5,
+        rationale:
+          "100 mL ÷ 1 hr = 100 mL/hr."
+      },
+      {
+        chapterCode: "MATH",
+        type: "math",
+        stem: "A child weighs 44 lb. The ordered dose is 10 mg/kg. How many mg should the child receive? (1 kg = 2.2 lb; round to the nearest whole mg.)",
+        correctValue: Math.round((44/2.2)*10),
+        tolerance: 1,
+        rationale:
+          "44 lb ÷ 2.2 = 20 kg. 20 kg × 10 mg/kg = 200 mg."
+      },
+      {
+        chapterCode: "MATH",
+        type: "math",
+        stem: "Order: 1,500 mL of NS IV over 12 hours. What is the pump rate in mL/hr? (Round to the nearest whole number.)",
+        correctValue: 125,
+        tolerance: 0.5,
+        rationale:
+          "1,500 mL ÷ 12 hr = 125 mL/hr."
+      },
+      {
+        chapterCode: "MATH",
+        type: "math",
+        stem: "Order: cefazolin 1.5 g IV every 8 hours. Pharmacy supplies 1.5 g in 50 mL NS to infuse over 30 minutes. What is the pump rate in mL/hr? (Round to the nearest whole number.)",
+        correctValue: 100,
+        tolerance: 0.5,
+        rationale:
+          "50 mL ÷ 0.5 hr = 100 mL/hr."
+      },
+      {
+        chapterCode: "MATH",
+        type: "math",
+        stem: "Order: 0.25 mg digoxin PO. Available: 0.125 mg tablets. How many tablets will you administer? (Round to the nearest whole tablet.)",
+        correctValue: 2,
+        tolerance: 0.1,
+        rationale:
+          "0.25 mg ÷ 0.125 mg = 2 tablets."
+      },
+      {
+        chapterCode: "MATH",
+        type: "math",
+        stem: "A client is to receive 75 mL/hr of IV fluids. How many mL will the client receive over 8 hours? (Round to the nearest whole mL.)",
+        correctValue: 600,
+        tolerance: 0.5,
+        rationale:
+          "75 mL/hr × 8 hr = 600 mL."
+      },
+      {
+        chapterCode: "MATH",
+        type: "math",
+        stem: "Order: heparin infusion at 18 units/kg/hr for a client weighing 70 kg. How many units per hour should the client receive? (Round to the nearest whole unit.)",
+        correctValue: 1260,
+        tolerance: 1,
+        rationale:
+          "18 units/kg/hr × 70 kg = 1,260 units/hr."
+      },
+      {
+        chapterCode: "MATH",
+        type: "math",
+        stem: "The provider orders 500 mL of an IV solution to infuse over 4 hours. How many mL/hr should the pump be set to deliver? (Round to the nearest whole number.)",
+        correctValue: 125,
+        tolerance: 0.5,
+        rationale:
+          "500 mL ÷ 4 hr = 125 mL/hr."
+      }
+    ];
+
+    // ---- State Variables ----
+    let activeQuestions = [...allQuestions];
+    let currentIndex = 0;
+    let hasSubmitted = false;
+
+    const chapterScores = {};   // sum of points earned
+    const chapterTotals = {};   // number of questions (max points)
+    const questionScores = [];  // per-question scores (0–1)
+
+    // Initialize chapter totals
+    activeQuestions.forEach((q) => {
+      if (!chapterTotals[q.chapterCode]) chapterTotals[q.chapterCode] = 0;
+      chapterTotals[q.chapterCode] += 1;
+    });
+
+    // ---- DOM Elements ----
+    const introCard = document.getElementById("intro-card");
+    const quizCard = document.getElementById("quiz-card");
+    const resultsCard = document.getElementById("results-card");
+
+    const startBtn = document.getElementById("start-btn");
+    const questionNumberBadge = document.getElementById("question-number-badge");
+    const chapterBadge = document.getElementById("chapter-badge");
+    const typeBadge = document.getElementById("type-badge");
+    const chartBlock = document.getElementById("chart-block");
+    const questionTextEl = document.getElementById("question-text");
+    const optionsForm = document.getElementById("options-form");
+    const submitBtn = document.getElementById("submit-btn");
+    const nextBtn = document.getElementById("next-btn");
+    const feedbackEl = document.getElementById("feedback");
+
+    const overallScoreEl = document.getElementById("overall-score");
+    const chapterBreakdownEl = document.getElementById("chapter-breakdown");
+    const weakAreasTextEl = document.getElementById("weak-areas-text");
+    const miniExamBtn = document.getElementById("mini-exam-btn");
+    const restartFullBtn = document.getElementById("restart-full-btn");
+
+    // ---- Event Listeners ----
+    startBtn.addEventListener("click", () => {
+      introCard.style.display = "none";
+      resultsCard.style.display = "none";
+      quizCard.style.display = "block";
+      resetScores();
+      loadQuestion();
+    });
+
+    submitBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (hasSubmitted) return;
+      gradeQuestion();
+    });
+
+    nextBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (!hasSubmitted) return;
+      currentIndex++;
+      if (currentIndex >= activeQuestions.length) {
+        showResults();
+      } else {
+        loadQuestion();
+      }
+    });
+
+    miniExamBtn.addEventListener("click", () => {
+      const weakChapters = getWeakChapters(0.75);
+      if (weakChapters.length === 0) {
+        alert("Nice work! No chapters below 75%. You can still retake the full exam if you’d like.");
+        return;
+      }
+      activeQuestions = allQuestions.filter((q) =>
+        weakChapters.includes(q.chapterCode)
+      );
+      if (activeQuestions.length === 0) {
+        alert("No questions available for a mini exam. Retaking the full exam instead.");
+        activeQuestions = [...allQuestions];
+      }
+      resultsCard.style.display = "none";
+      quizCard.style.display = "block";
+      resetScores();
+      loadQuestion();
+    });
+
+    restartFullBtn.addEventListener("click", () => {
+      activeQuestions = [...allQuestions];
+      resultsCard.style.display = "none";
+      quizCard.style.display = "block";
+      resetScores();
+      loadQuestion();
+    });
+
+    // ---- Functions ----
+    function resetScores() {
+      currentIndex = 0;
+      hasSubmitted = false;
+      feedbackEl.innerHTML = "";
+      submitBtn.disabled = false;
+      nextBtn.disabled = true;
+      // reset scores
+      for (let key in chapterScores) delete chapterScores[key];
+      for (let key in chapterTotals) delete chapterTotals[key];
+      activeQuestions.forEach((q) => {
+        if (!chapterTotals[q.chapterCode]) chapterTotals[q.chapterCode] = 0;
+        chapterTotals[q.chapterCode] += 1;
+      });
+      questionScores.length = 0;
+    }
+
+    function loadQuestion() {
+      hasSubmitted = false;
+      feedbackEl.innerHTML = "";
+      submitBtn.disabled = false;
+      nextBtn.disabled = true;
+      const q = activeQuestions[currentIndex];
+
+      questionNumberBadge.textContent = `Question ${currentIndex + 1} of ${activeQuestions.length}`;
+      chapterBadge.textContent = chapterMeta[q.chapterCode] || q.chapterCode;
+      typeBadge.textContent =
+        q.type === "mcq"
+          ? "Multiple Choice"
+          : q.type === "sata"
+          ? "Select All That Apply"
+          : "Math (Numeric Answer)";
+
+      if (q.chart) {
+        chartBlock.style.display = "block";
+        chartBlock.textContent = q.chart;
+      } else {
+        chartBlock.style.display = "none";
+      }
+
+      questionTextEl.textContent = q.stem;
+      optionsForm.innerHTML = "";
+
+      if (q.type === "math") {
+        const div = document.createElement("div");
+        div.className = "option-item";
+        const label = document.createElement("label");
+        label.textContent = "Your answer: ";
+        const input = document.createElement("input");
+        input.type = "text";
+        input.name = "math-answer";
+        input.style.maxWidth = "120px";
+        label.appendChild(input);
+        div.appendChild(label);
+        optionsForm.appendChild(div);
+      } else {
+        q.options.forEach((opt, index) => {
+          const div = document.createElement("div");
+          div.className = "option-item";
+          const input = document.createElement("input");
+          input.type = q.type === "mcq" ? "radio" : "checkbox";
+          input.name = "option";
+          input.value = index;
+          input.id = `opt-${index}`;
+          const label = document.createElement("label");
+          label.setAttribute("for", `opt-${index}`);
+          label.textContent = opt;
+          div.appendChild(input);
+          div.appendChild(label);
+          optionsForm.appendChild(div);
+        });
+      }
+    }
+
+    function gradeQuestion() {
+      const q = activeQuestions[currentIndex];
+      let score = 0;
+
+      if (q.type === "math") {
+        const input = optionsForm.querySelector("input[name='math-answer']");
+        if (!input || input.value.trim() === "") {
+          alert("Please enter your answer.");
+          return;
+        }
+        const userVal = parseFloat(input.value);
+        if (isNaN(userVal)) {
+          alert("Please enter a numeric value.");
+          return;
+        }
+        const diff = Math.abs(userVal - q.correctValue);
+        score = diff <= (q.tolerance || 0) ? 1 : 0;
+
+        showMathFeedback(userVal, score, q);
+      } else if (q.type === "mcq") {
+        const selected = optionsForm.querySelector("input[name='option']:checked");
+        if (!selected) {
+          alert("Please select an answer.");
+          return;
+        }
+        const index = parseInt(selected.value, 10);
+        score = q.correct.includes(index) ? 1 : 0;
+        showChoiceFeedback([index], score, q);
+      } else if (q.type === "sata") {
+        const selectedNodes = optionsForm.querySelectorAll("input[name='option']:checked");
+        if (selectedNodes.length === 0) {
+          alert("Please select at least one option.");
+          return;
+        }
+        const selectedIndices = Array.from(selectedNodes).map((n) =>
+          parseInt(n.value, 10)
+        );
+        score = computeSataScore(selectedIndices, q.correct, q.options.length);
+        showChoiceFeedback(selectedIndices, score, q, true);
+      }
+
+      // record score
+      questionScores[currentIndex] = score;
+      if (!chapterScores[q.chapterCode]) chapterScores[q.chapterCode] = 0;
+      chapterScores[q.chapterCode] += score;
+
+      hasSubmitted = true;
+      submitBtn.disabled = true;
+      nextBtn.disabled = false;
+    }
+
+    function computeSataScore(selected, correct, totalOptions) {
+      const correctSet = new Set(correct);
+      const selectedSet = new Set(selected);
+      let correctSelected = 0;
+      let incorrectSelected = 0;
+      selectedSet.forEach((idx) => {
+        if (correctSet.has(idx)) correctSelected++;
+        else incorrectSelected++;
+      });
+      // Partial credit: correct choices minus incorrect choices, minimum 0
+      let raw = correctSelected - incorrectSelected;
+      if (raw < 0) raw = 0;
+      const max = correct.length;
+      return max > 0 ? raw / max : 0;
+    }
+
+    function showMathFeedback(userVal, score, q) {
+      const isCorrect = score === 1;
+      const klass = isCorrect ? "feedback-correct" : "feedback-incorrect";
+      const label = isCorrect ? "Correct!" : "Incorrect.";
+      feedbackEl.innerHTML =
+        `<div class="${klass}">${label}</div>` +
+        `<div><strong>Your answer:</strong> ${userVal}</div>` +
+        `<div><strong>Correct answer:</strong> ${q.correctValue}</div>` +
+        `<div><strong>Rationale:</strong> ${q.rationale}</div>`;
+    }
+
+    function showChoiceFeedback(selectedIndices, score, q, isSata = false) {
+      let statusClass = "feedback-incorrect";
+      let label = "Incorrect.";
+      if (score === 1) {
+        statusClass = "feedback-correct";
+        label = "Correct!";
+      } else if (score > 0 && score < 1 && isSata) {
+        statusClass = "feedback-partial";
+        label = `Partially correct (${(score * 100).toFixed(0)}% of full credit).`;
+      }
+
+      const selectedText =
+        selectedIndices.length > 0 && q.options
+          ? selectedIndices.map((i) => q.options[i]).join("; ")
+          : "None";
+
+      const correctText =
+        q.options && q.correct
+          ? q.correct.map((i) => q.options[i]).join("; ")
+          : "";
+
+      feedbackEl.innerHTML =
+        `<div class="${statusClass}">${label}</div>` +
+        `<div><strong>Your selection(s):</strong> ${selectedText}</div>` +
+        `<div><strong>Correct answer(s):</strong> ${correctText}</div>` +
+        `<div><strong>Rationale:</strong> ${q.rationale}</div>`;
+    }
+
+    function showResults() {
+      quizCard.style.display = "none";
+      resultsCard.style.display = "block";
+
+      const totalQuestions = activeQuestions.length;
+      const totalScore = questionScores.reduce((a, b) => a + (b || 0), 0);
+      const overallPercent = (totalScore / totalQuestions) * 100;
+
+      overallScoreEl.textContent = `Overall Score: ${totalScore.toFixed(1)} out of ${totalQuestions} possible points (${overallPercent.toFixed(1)}%).`;
+
+      // Build chapter breakdown
+      let html = "<table><tr><th>Chapter</th><th>Score</th><th>%</th></tr>";
+      const weakChapters = [];
+      for (const code in chapterTotals) {
+        const totalItems = chapterTotals[code];
+        const earned = chapterScores[code] || 0;
+        const pct = (earned / totalItems) * 100;
+        const tagClass = pct < 75 ? "tag-weak" : "tag-strong";
+        if (pct < 75) weakChapters.push(code);
+        html += `<tr><td>${chapterMeta[code] || code}</td><td>${earned.toFixed(
+          1
+        )} / ${totalItems}</td><td><span class="${tagClass}">${pct.toFixed(
+          1
+        )}%</span></td></tr>`;
+      }
+      html += "</table>";
+      chapterBreakdownEl.innerHTML = html;
+
+      if (weakChapters.length > 0) {
+        const names = weakChapters.map((c) => chapterMeta[c] || c).join(", ");
+        weakAreasTextEl.textContent =
+          "Chapters below 75%: " +
+          names +
+          ". Click \"Start Mini Exam\" to practice just these.";
+      } else {
+        weakAreasTextEl.textContent =
+          "No chapters fell below 75%. You can still retake the full exam for more practice.";
+      }
+    }
+
+    function getWeakChapters(threshold) {
+      const list = [];
+      for (const code in chapterTotals) {
+        const totalItems = chapterTotals[code];
+        const earned = chapterScores[code] || 0;
+        const pct = totalItems > 0 ? earned / totalItems : 0;
+        if (pct < threshold) list.push(code);
+      }
+      return list;
+    }
+  </script>
+</body>
+</html>
